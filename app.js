@@ -9,35 +9,35 @@
 
 //  console.log(revAr);
 
-const products = [
-    { name: "bun", inStock: true},
-    { name: "car", inStock: false},
-    { name: "bat", inStock: true},
-    { name: "van", inStock: false},
-    ];
+// const products = [
+//     { name: "bun", inStock: true},
+//     { name: "car", inStock: false},
+//     { name: "bat", inStock: true},
+//     { name: "van", inStock: false},
+//     ];
 
-//finel watch
-     
-let inStockItems = products.filter(product => product.inStock == false);
+// //finel watch
 
-let inStockItems = products.fikter(
-    function (product) {
-        return productFilter(product)
-    }
-)
+// let inStockItems = products.filter(product => product.inStock == false);
 
-function productFilter(product) {
-    return product.inStock == true;
+// let inStockItems = products.fikter(
+//     function (product) {
+//         return productFilter(product)
+//     }
+// )
 
-}
- console.log(inStockItems); 
+// function productFilter(product) {
+//     return product.inStock == true;
 
- //step 01--------------------------------------
+// }
+//  console.log(inStockItems); 
+
+//step 01--------------------------------------
 
 //  function getSum(num1,num2){
 //      return num1+num2;
 // }
- 
+
 // getSum(10,20);
 
 //step 02-------------------------------------
@@ -54,7 +54,7 @@ function productFilter(product) {
 // let getsum = (num1 , num2) => {
 //     return num1 + num2 ;
 // }
- 
+
 // console.log(getSum(10,20));
 
 //step 04-------------------------------------
@@ -87,12 +87,13 @@ function productFilter(product) {
 //     { name: "van", inStock: false },
 // ];
 
+//first step example 2---------------------------
 
 // for(product of productsList){
 //      console.log(product);
 //  }
 
-
+//last step example 2---------------------------------------
 // productsList.forEach(product => console.log(product));
 
 // const latterLirst = ["B","A","D","C"];
@@ -119,11 +120,12 @@ function productFilter(product) {
 
 //  ];
 
+// let student = studentList.find(student=> student.id == "003");
 
+//---------------------JSON--------------------------
 
-// fetch("/customers.json").then(res=>res.json()).then(data=>{
+// fetch("https://jsonplaceholder.typicode.com/todos").then(res=>res.json()).then(data=>{
 //     console.log(data);
-
 
 //     let tblTodoList = document.getElementById("tblTodoList");
 
@@ -138,16 +140,46 @@ function productFilter(product) {
 //             <td>${element.completed}</td>
 //         </tr>
 //         `
+
 //     });
 
 //     tblTodoList.innerHTML=body;
+// })
+
+fetch("https://fakestoreapi.com/products").then(res => res.json()).then(data => {
+    console.log(data);
+
+    let productContainer = document.getElementById("productContainer");
+    let body = ""
+    data.forEach(element => {
+        body += `
+        
+        <div class="col">
+                    <div class="card shadow-sm"> 
+                         <img src="${element.image} " alt="" class="card-img img-thumbnail">
+
+                        <div class="card-body">
+                          <h1 class="card-title"> ${element.title}  </h1>
+                            <p class="card-text"> ${element.description}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group"> <button type="button"
+                                        class="btn btn-sm btn-outline-secondary">View</button> <button type="button"
+                                        class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                    class="text-body-secondary">9 mins</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+        `
+
+    });
+
+    productContainer.innerHTML = body;
+
+})
 
 
-//  fetch('https://fakestoreapi.com/products/1')
-//             .then(res=>res.json())            
-//             .then(json=>console.log(json))
-
- 
 
 
 
@@ -158,6 +190,6 @@ function productFilter(product) {
 
 
 
- 
+
 
 
