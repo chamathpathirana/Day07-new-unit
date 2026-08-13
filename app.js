@@ -162,9 +162,9 @@ fetch("https://fakestoreapi.com/products").then(res => res.json()).then(data => 
                           <h1 class="card-title"> ${element.title}  </h1>
                             <p class="card-text"> ${element.description}</p>
                             <div class="d-flex justify-content-between align-items-center">
-                                <div class="btn-group"> <button type="button"
-                                        class="btn btn-sm btn-outline-secondary">View</button> <button type="button"
-                                        class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                <div class=""> <button type="button"
+                                       
+                                        class="btn btn-success">Buy Now ${element.price} </button> </div> <small
                                     class="text-body-secondary">9 mins</small>
                             </div>
                         </div>
